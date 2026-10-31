@@ -1,0 +1,38 @@
+import type { Project } from '../types'
+
+// Project links and details live here so they are easy to keep current.
+export const projects: Project[] = [
+  {
+    name: 'CodeMemory AI',
+    tagline: 'Your software remembers everything.',
+    description: 'An intelligent memory layer for software repositories that makes a codebase easier to understand over time.',
+    problem: 'Important context gets scattered across source files, commit history, documentation, and developer conversations.',
+    features: ['GitHub repository ingestion', 'Commit history exploration', 'Dependency graph', 'README generation', 'Repository chat and commit explanations', 'Development timeline'],
+    technologies: ['React / Next.js', 'Node.js', 'MongoDB', 'Redis', 'Qdrant', 'RAG', 'AI models'],
+    repository: '',
+    demo: '',
+    visual: 'memory',
+  },
+  {
+    name: 'SnapWritoo',
+    tagline: 'A home for stories, images, and little moments.',
+    description: 'A creative portfolio and personal publishing platform for poetry, photography, and cricket-related writing.',
+    problem: 'Personal work across different creative formats deserves one considered place to live and be explored.',
+    features: ['Poetry publishing', 'Photography gallery', 'Cricket-related content', 'Interactive visual sections', 'Smooth scrolling and GSAP motion'],
+    technologies: ['Next.js', 'Tailwind CSS', 'GSAP', 'Smooth scrolling'],
+    repository: '',
+    demo: '',
+    visual: 'snap',
+  },
+  {
+    name: 'Kirana Inventory',
+    tagline: 'Stock keeping that works with the shop.',
+    description: 'An offline-first inventory and stock management concept for small retail stores.',
+    problem: 'Traditional kirana stores often keep track of stock manually, relying on notebooks or memory.',
+    features: ['Quick stock entry', 'Simple sales recording', 'Automatic stock updates', 'Low-stock notifications and reorder suggestions', 'Offline-first storage with sync when connectivity returns'],
+    technologies: ['React', 'Node.js', 'MongoDB', 'Offline database technologies'],
+    repository: '',
+    demo: '',
+    visual: 'kirana',
+  },
+]
