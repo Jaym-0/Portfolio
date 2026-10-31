@@ -5,13 +5,13 @@ export const profile: Profile = {
   name: 'Dhananjay Prajapati',
   role: 'Full Stack Developer',
   secondaryRole: 'C++ / DSA Programmer',
-  introduction: "Hey, I'm Dhananjay — a developer passionate about building useful software, understanding systems, and solving problems through code.",
+  introduction: "Hey, I'm Dhananjay — curious by nature, obsessed with figuring things out, and always chasing the next interesting thing. From C++ and DSA to web and AI, I like exploring, experimenting, and seeing where an idea takes me.",
   location: 'Lucknow, India',
-  email: '', // Add your email address.
-  github: '', // Add your GitHub profile URL.
-  linkedin: '', // Add your LinkedIn profile URL.
+  email: 'formicrog2000@gmail.com', // Add your email address.
+  github: 'https://github.com/Paxton-HY/', // Add your GitHub profile URL.
+  linkedin: 'https://github.com/Paxton-HY/', // Add your LinkedIn profile URL.
   resume: '', // Add a résumé URL or a file in the public directory.
-  leetcode: '', // Add your LeetCode profile URL.
+  leetcode: 'https://leetcode.com/u/mario_xyz/', // Add your LeetCode profile URL.
   school: 'BBDNIIT, Lucknow',
   degree: 'B.Tech in Computer Science and Engineering',
   university: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)',

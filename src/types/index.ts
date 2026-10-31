@@ -18,16 +18,16 @@ export interface Profile {
   milestones: Array<{ label: string; value: string }>
 }
 
-export interface Project {
+export type Project = {
   name: string
   tagline: string
   description: string
   problem: string
   features: string[]
   technologies: string[]
-  repository: string
-  demo: string
-  visual: 'memory' | 'snap' | 'kirana'
+  repository?: string
+  demo?: string
+  image?: string
 }
 
 export interface SkillGroup {

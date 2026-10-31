@@ -1,6 +1,7 @@
 import type { Project } from '../types'
 
 // Project links and details live here so they are easy to keep current.
+// To use your own screenshot: put it in public/images/ and set image: '/images/your-file.png'
 export const projects: Project[] = [
   {
     name: 'CodeMemory AI',
@@ -11,7 +12,7 @@ export const projects: Project[] = [
     technologies: ['React / Next.js', 'Node.js', 'MongoDB', 'Redis', 'Qdrant', 'RAG', 'AI models'],
     repository: '',
     demo: '',
-    visual: 'memory',
+    image: 'https://picsum.photos/seed/codememory/1000/680',
   },
   {
     name: 'SnapWritoo',
@@ -22,7 +23,7 @@ export const projects: Project[] = [
     technologies: ['Next.js', 'Tailwind CSS', 'GSAP', 'Smooth scrolling'],
     repository: '',
     demo: '',
-    visual: 'snap',
+    image: 'https://picsum.photos/seed/snapwritoo/1000/680',
   },
   {
     name: 'Kirana Inventory',
@@ -33,6 +34,6 @@ export const projects: Project[] = [
     technologies: ['React', 'Node.js', 'MongoDB', 'Offline database technologies'],
     repository: '',
     demo: '',
-    visual: 'kirana',
+    image: 'https://picsum.photos/seed/kirana/1000/680',
   },
 ]
