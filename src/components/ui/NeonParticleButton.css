@@ -1,0 +1,66 @@
+@property --angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --angle2 { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+.npb {
+  --accent: #79ff9a;
+  --hover: 0; --mx: 50%; --my: 90%; --glow: 1; --pulse: 0;
+  position: relative; display: inline-block; padding: 0; border: 0;
+  border-radius: 10px; background: transparent; cursor: pointer;
+  max-width: 100%; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  transform: scale(calc(1 + var(--hover) * 0.015 - var(--pulse) * 0.015));
+  box-shadow: 0 8px 16px -8px rgba(0,0,0,.7);
+  will-change: transform;
+}
+a.npb { text-decoration: none; }
+
+/* soft single-colour glow, almost invisible until hover */
+.npb__halo {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: var(--accent);
+  filter: blur(10px);
+  opacity: calc((.03 + var(--hover) * .14 + var(--pulse) * .1) * var(--glow));
+  z-index: -2; pointer-events: none;
+}
+
+/* thin border */
+.npb__border, .npb__comet {
+  position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude; pointer-events: none; z-index: -1;
+}
+.npb__border {
+  background:
+    radial-gradient(110px circle at var(--mx) var(--my), var(--accent), transparent 70%),
+    color-mix(in srgb, var(--accent) 4%, transparent);
+  opacity: calc(.2 + var(--hover) * .5);
+}
+
+/* moving highlight along the border, same green */
+.npb__comet {
+  background: conic-gradient(from var(--angle2), transparent 0 88%, var(--accent) 98%, transparent 100%);
+  opacity: calc(.2 + var(--hover) * .5);
+}
+
+.npb__face { position: absolute; inset: 1px; border-radius: inherit; background: #000; overflow: hidden; }
+.npb__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* cursor light inside the button */
+.npb__cursor {
+  position: absolute; inset: 0;
+  background: radial-gradient(90px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%);
+  opacity: calc(var(--hover) * .6 * var(--glow));
+  mix-blend-mode: screen; pointer-events: none;
+}
+
+.npb__label {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #f2f3f7; font: 500 17px/1 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: .02em;
+  text-shadow: 0 0 6px #000; pointer-events: none; user-select: none;
+}
+
+.npb:focus-visible { outline: 1.5px solid rgba(255,255,255,.8); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .npb { transform: none; } }

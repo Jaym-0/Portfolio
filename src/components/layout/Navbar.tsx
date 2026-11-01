@@ -3,9 +3,9 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { pageLabels, pageRoutes } from '../../data/navigation'
 import { navigateToPage } from '../../lib/navigation'
 import type { PortfolioPageId } from '../../types'
-
+import NeonParticleButton from '../ui/NeonParticleButton'
 const navItems = (Object.keys(pageRoutes) as PortfolioPageId[]).map((id) => ({ id, label: pageLabels[id], href: pageRoutes[id] }))
-
+const DUNE_PALETTE = ['#3a5eed', '#3f3892', '#ac83ea', '#b86f21']
 type NavbarProps = {
   activePage: PortfolioPageId
   onOpenDune: () => void
@@ -55,9 +55,18 @@ export function Navbar({ activePage, onOpenDune }: NavbarProps) {
           <span>Dhananjay Prajapati</span>
         </a>
         <div className="nav-actions">
-          <button id="dune-open-button" className="nav-dune-button" type="button" onClick={onOpenDune} aria-haspopup={activePage === 'home' ? undefined : 'dialog'}>
-            <span className="nav-dune-icon" aria-hidden="true">&gt;_</span><span>DUNE</span><span className="nav-dune-arrow" aria-hidden="true">›</span>
-          </button>
+          <NeonParticleButton
+            id="dune-open-button"
+            text=">_DUNE"
+            width={100}
+            height={42}
+            fontSize={14}
+            particleDensity={1.7}
+            glowIntensity={0.9}
+            palette={DUNE_PALETTE}
+            onClick={onOpenDune}
+            aria-haspopup={activePage === 'home' ? undefined : 'dialog'}
+          />
           <button
             ref={menuButtonRef}
             className="nav-menu-toggle"
